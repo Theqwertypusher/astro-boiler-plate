@@ -1,0 +1,68 @@
+---
+import Button from '@/components/atoms/Button';
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import TextInput from '@/components/atoms/TextInput';
+import FaqItem from '@/components/molecules/FaqItem.astro';
+import FeatureCard from '@/components/molecules/FeatureCard.astro';
+import FormField from '@/components/molecules/FormField';
+import TestimonialCard from '@/components/molecules/TestimonialCard.astro';
+import CtaBanner from '@/components/organisms/CtaBanner.astro';
+import Faq from '@/components/organisms/Faq.astro';
+import Features from '@/components/organisms/Features.astro';
+import Footer from '@/components/organisms/Footer.astro';
+import Header from '@/components/organisms/Header.astro';
+import Hero from '@/components/organisms/Hero.astro';
+import LeadForm from '@/components/organisms/LeadForm';
+import Testimonials from '@/components/organisms/Testimonials.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/site/content';
+
+const feature = site.features.items[0];
+const testimonial = site.testimonials.items[0];
+const faqItem = site.faq.items[0];
+---
+
+<BaseLayout
+  seo={{ title: 'Component Gallery', description: 'Every atom, molecule and section in this site, for review.' }}
+  siteUrl={site.url}
+  businessName={site.business.name}
+  noindex
+>
+  <main id="main" class="py-12">
+    <Container>
+      <Heading level={1}>Component Gallery</Heading>
+      <p class="mt-2 text-muted">Dev-only. Every component with this site's content.</p>
+
+      <h2 class="mt-12 mb-4 text-sm font-bold tracking-widest text-muted uppercase">Atoms</h2>
+      <div data-gallery="atoms" class="flex flex-wrap items-center gap-4 rounded-card border border-dashed border-slate-300 p-6">
+        <Button href="#">Primary</Button>
+        <Button href="#" variant="secondary">Secondary</Button>
+        <Button disabled>Disabled</Button>
+        <div class="w-64"><TextInput id="g-input" name="g-input" /></div>
+        <div class="w-64"><TextInput id="g-invalid" name="g-invalid" invalid /></div>
+        <Heading level={3}>Heading level 3</Heading>
+      </div>
+
+      <h2 class="mt-12 mb-4 text-sm font-bold tracking-widest text-muted uppercase">Molecules</h2>
+      <div data-gallery="molecules" class="grid gap-6 rounded-card border border-dashed border-slate-300 p-6 md:grid-cols-2">
+        {feature && <FeatureCard title={feature.title} body={feature.body} />}
+        {testimonial && <TestimonialCard quote={testimonial.quote} author={testimonial.author} detail={testimonial.detail} />}
+        {faqItem && <FaqItem question={faqItem.question} answer={faqItem.answer} />}
+        <FormField name="g-field" label="Field with error" error="This field has an error" />
+      </div>
+    </Container>
+
+    <h2 class="mx-auto mt-12 mb-4 max-w-6xl px-8 text-sm font-bold tracking-widest text-muted uppercase">Organisms (sections)</h2>
+    <div data-gallery="organisms" class="border-y border-dashed border-slate-300">
+      <Header businessName={site.business.name} nav={site.nav} cta={site.hero.primaryCta} />
+      <Hero content={site.hero} />
+      <Features content={site.features} />
+      <Testimonials content={site.testimonials} />
+      <Faq content={site.faq} />
+      <CtaBanner content={site.ctaBanner} />
+      <LeadForm client:visible content={site.contact} />
+      <Footer business={site.business} note={site.footer.note} />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import FaqItem from '@/components/molecules/FaqItem.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['faq'];
+}
+
+const { content } = Astro.props;
+---
+
+<section id="faq" class="py-20">
+  <Container width="narrow">
+    <Heading>{content.heading}</Heading>
+    <div class="mt-8 flex flex-col gap-3">
+      {content.items.map((item) => <FaqItem question={item.question} answer={item.answer} />)}
+    </div>
+  </Container>
+</section>

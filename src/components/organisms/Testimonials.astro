@@ -1,0 +1,21 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import TestimonialCard from '@/components/molecules/TestimonialCard.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['testimonials'];
+}
+
+const { content } = Astro.props;
+---
+
+<section id="reviews" class="bg-brand-50 py-20">
+  <Container>
+    <Heading>{content.heading}</Heading>
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {content.items.map((item) => <TestimonialCard quote={item.quote} author={item.author} detail={item.detail} />)}
+    </div>
+  </Container>
+</section>

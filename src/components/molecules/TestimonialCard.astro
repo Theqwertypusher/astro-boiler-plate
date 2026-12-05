@@ -1,0 +1,17 @@
+---
+interface Props {
+  quote: string;
+  author: string;
+  detail?: string | undefined;
+}
+
+const { quote, author, detail } = Astro.props;
+---
+
+<figure class="rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200">
+  <blockquote class="text-lg text-ink">“{quote}”</blockquote>
+  <figcaption class="mt-4 text-sm">
+    <span class="font-semibold text-ink">{author}</span>
+    {detail && <span class="text-muted"> · {detail}</span>}
+  </figcaption>
+</figure>

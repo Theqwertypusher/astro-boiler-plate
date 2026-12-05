@@ -1,0 +1,28 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  business: Site['business'];
+  note: string | undefined;
+}
+
+const { business, note } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 py-10 text-sm text-muted">
+  <Container>
+    <div class="flex flex-col justify-between gap-4 sm:flex-row">
+      <div>
+        <p class="font-semibold text-ink">{business.name}</p>
+        <p>{business.serviceArea}</p>
+        {business.phone && <a class="hover:text-brand-700" href={`tel:${business.phone.replace(/[^+0-9]/g, '')}`}>{business.phone}</a>}
+      </div>
+      <div class="sm:text-right">
+        {note && <p>{note}</p>}
+        <p>© {year} {business.name}</p>
+      </div>
+    </div>
+  </Container>
+</footer>
